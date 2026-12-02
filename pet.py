@@ -555,3 +555,26 @@ def main():
                         switch_state("eat", loops=2)
                         last_auto_time = time.time()
                         next_auto_interval = random.randint(AUTO_INTERVAL_MIN, AUTO_INTERVAL_MAX)
+                    elif key == 'p':
+                        switch_state("pet", loops=2)
+                        last_auto_time = time.time()
+                        next_auto_interval = random.randint(AUTO_INTERVAL_MIN, AUTO_INTERVAL_MAX)
+                    elif key == 'g':
+                        switch_state("play", loops=2)
+                        last_auto_time = time.time()
+                        next_auto_interval = random.randint(AUTO_INTERVAL_MIN, AUTO_INTERVAL_MAX)
+                    elif key == 'r':
+                        candidates = [a for a in AUTO_ACTIONS if a != current_state]
+                        switch_state(random.choice(candidates), loops=2)
+                        last_auto_time = time.time()
+                        next_auto_interval = random.randint(AUTO_INTERVAL_MIN, AUTO_INTERVAL_MAX)
+                    elif key == 'q':
+                        raise KeyboardInterrupt
+                time.sleep(0.025)
+
+    except KeyboardInterrupt:
+        show_goodbye()
+
+
+if __name__ == "__main__":
+    main()
